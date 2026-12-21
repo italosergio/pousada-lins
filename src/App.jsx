@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { pousada, comodidades, galeria } from './data/pousada.js'
+import { pousada, comodidades, galeria, agencia, passeios } from './data/pousada.js'
 
 function useReveal() {
   const ref = useRef(null)
@@ -28,6 +28,7 @@ export default function App() {
         <nav className={menu ? 'aberto' : ''}>
           <a href="#sobre" onClick={() => setMenu(false)}>A pousada</a>
           <a href="#acomodacoes" onClick={() => setMenu(false)}>Acomodações</a>
+          <a href="#passeios" onClick={() => setMenu(false)}>Passeios</a>
           <a href="#galeria" onClick={() => setMenu(false)}>Galeria</a>
           <a href="#localizacao" onClick={() => setMenu(false)}>Localização</a>
           <a className="btn btn-mini" href={pousada.whatsapp} target="_blank" rel="noreferrer">Reservar</a>
@@ -96,6 +97,32 @@ export default function App() {
           </div>
           <figure className="foto reveal"><img src="/images/cafe-da-manha.webp" alt="Salão de café da manhã da Pousada Lins" /></figure>
         </div>
+      </section>
+
+      <section className="secao fundo-areia" id="passeios">
+        <div className="agencia-cabeca reveal">
+          <img className="agencia-logo" src="/images/logo-lins-eco-lencois.webp" alt="Logo Lins Eco Lençóis — passeios, transfers e experiências" />
+          <div>
+            <p className="kicker escuro">Nossa agência de passeios</p>
+            <h2>Hospede-se e viva os Lençóis com a Lins Eco Lençóis</h2>
+            <p>Passeios e transfers nos Lençóis Maranhenses com quem recebe você há 32 anos em Barreirinhas. Você sonha a viagem, a gente cuida de cada detalhe — da lagoa ao pôr do sol.</p>
+            <div className="hero-botoes">
+              <a className="btn" href={agencia.whatsapp} target="_blank" rel="noreferrer">Reservar passeio no WhatsApp</a>
+              <a className="link-seta" href={agencia.site} target="_blank" rel="noreferrer">Conhecer o site da agência →</a>
+              <a className="link-seta" href={agencia.instagram} target="_blank" rel="noreferrer">Ver no Instagram {agencia.instagramHandle} →</a>
+            </div>
+          </div>
+        </div>
+        <div className="passeios-grade">
+          {passeios.map(p => (
+            <article className="passeio-card reveal" key={p.titulo}>
+              <img src={p.img} alt={p.alt} loading="lazy" />
+              <div><h3>{p.titulo}</h3><p>{p.texto}</p>
+              <a href={'https://wa.me/5598991118716?text=' + encodeURIComponent(`Olá, Lins Eco Lençóis! Quero informações sobre o passeio: ${p.titulo}.`)} target="_blank" rel="noreferrer">Consultar no WhatsApp →</a></div>
+            </article>
+          ))}
+        </div>
+        <p className="nota agencia-nota">Monte seu roteiro completo — hospedagem + passeios + transfers — falando com a gente no WhatsApp {pousada.whatsappDisplay}.</p>
       </section>
 
       <section className="secao" id="galeria">

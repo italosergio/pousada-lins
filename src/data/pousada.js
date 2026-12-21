@@ -24,3 +24,20 @@ export const galeria = [
   { src: '/images/lencois.webp', alt: 'Dunas e lagoas dos Lençóis Maranhenses', legenda: 'Lençóis Maranhenses' },
   { src: '/images/rio-preguicas.webp', alt: 'Rio Preguiças em Barreirinhas', legenda: 'Rio Preguiças' },
 ]
+
+export const agencia = {
+  nome: 'Lins Eco Lençóis',
+  site: 'https://lins-eco-lencois.vercel.app',
+  instagram: 'https://www.instagram.com/linsecolencois/',
+  instagramHandle: '@linsecolencois',
+  // WhatsApp confirmado na bio da agência é o mesmo da pousada
+  whatsapp: 'https://wa.me/5598991118716?text=' + encodeURIComponent('Olá, Lins Eco Lençóis! Quero informações sobre passeios e transfers nos Lençóis Maranhenses.'),
+}
+export const passeios = [
+  { titulo: 'Lagoa Azul & Lagoa Bonita', texto: 'Os clássicos dos Lençóis: dunas branquinhas, lagoas cristalinas e o pôr do sol mais famoso da região.', img: '/images/passeio-lagoa-azul.webp', alt: 'Lagoa Azul nos Lençóis Maranhenses' },
+  { titulo: 'Rio Preguiças & Caburé', texto: 'De lancha pelo rio, com paradas em Vassouras (os macaquinhos!), Mandacaru e seu farol, até Caburé, onde o rio encontra o mar.', img: '/images/passeio-rio-preguicas.webp', alt: 'Rio Preguiças em Barreirinhas' },
+  { titulo: 'Atins', texto: 'O vilarejo charmoso onde o tempo desacelera, entre o mar, as dunas e um pôr do sol inesquecível.', img: '/images/passeio-atins.webp', alt: 'Atins, Lençóis Maranhenses' },
+  { titulo: 'UTV & quadriciclo', texto: 'Adrenalina nos Pequenos Lençóis: trilhas, dunas e paisagens de tirar o fôlego até a Praia de Caburé.', img: '/images/passeio-hero-quadriciclos-dunas.webp', alt: 'Quadriciclos nas dunas dos Lençóis' },
+  { titulo: 'Lancha privativa', texto: 'O Rio Preguiças no seu ritmo, com horário e roteiro do seu jeito, sem pressa e sem roteiro engessado.', img: '/images/passeio-farol-mandacaru.webp', alt: 'Farol de Mandacaru' },
+  { titulo: 'Transfers', texto: 'Chegue e saia de Barreirinhas com tranquilidade: transfers para você só se preocupar em aproveitar.', img: '/images/passeio-dunas-lagoas-aereo.webp', alt: 'Dunas e lagoas dos Lençóis vistas de cima' },
+]

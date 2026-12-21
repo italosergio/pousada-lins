@@ -83,3 +83,17 @@ footer a{color:var(--dourado)}
   .topo nav.aberto{display:flex}
 }
 @media(max-width:520px){.cards{grid-template-columns:1fr}.galeria{grid-template-columns:1fr}}
+.agencia-cabeca{display:grid;grid-template-columns:280px 1fr;gap:2.4rem;align-items:center}
+.agencia-logo{width:100%;display:block}
+.passeios-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.passeio-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 28px rgba(23,50,63,.1);transition:.3s;display:flex;flex-direction:column}
+.passeio-card:hover{transform:translateY(-5px)}
+.passeio-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.passeio-card div{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.passeio-card h3{font-family:'Fraunces',serif;color:var(--azul);font-size:1.25rem}
+.passeio-card p{font-size:.97rem;flex:1;margin:0}
+.passeio-card a{font-weight:700;color:var(--azul2);text-decoration:none}
+.passeio-card a:hover{color:var(--azul)}
+.agencia-nota{margin-top:2rem;font-weight:600;color:var(--azul)}
+@media(max-width:820px){.agencia-cabeca{grid-template-columns:1fr}.agencia-logo{max-width:280px;margin:0 auto}.passeios-grade{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.passeios-grade{grid-template-columns:1fr}}
