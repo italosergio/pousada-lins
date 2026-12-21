@@ -97,6 +97,67 @@ export default function App() {
           <figure className="foto reveal"><img src="/images/cafe-da-manha.webp" alt="Salão de café da manhã da Pousada Lins" /></figure>
         </div>
       </section>
+
+      <section className="secao" id="galeria">
+        <p className="kicker escuro centro">Galeria</p>
+        <h2 className="centro">A pousada e o paraíso ao redor</h2>
+        <div className="galeria">
+          {galeria.map(g => (
+            <button key={g.src} className="gal-item reveal" onClick={() => setFoto(g)}>
+              <img src={g.src} alt={g.alt} loading="lazy" /><span>{g.legenda}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="secao fundo-azul" id="localizacao">
+        <div className="grade-2">
+          <div className="reveal">
+            <p className="kicker">Localização</p>
+            <h2>No coração de Barreirinhas</h2>
+            <p>{pousada.endereco}. Perto da orla, do cais do Rio Preguiças e do ponto de partida dos passeios para as lagoas dos Lençóis.</p>
+            <ul className="lista">
+              <li>Orla e cais do Rio Preguiças — poucos minutos</li>
+              <li>Passeios para Lagoa Azul e Lagoa Bonita saindo da cidade</li>
+              <li>Restaurantes, mercados e agências no entorno</li>
+            </ul>
+            <a className="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Pousada+Lins+Av.+Joaquim+Soeiro+de+Carvalho+550+Barreirinhas+MA" target="_blank" rel="noreferrer">Abrir no mapa</a>
+          </div>
+          <figure className="foto reveal"><img src="/images/rio-preguicas.webp" alt="Rio Preguiças, Barreirinhas" /></figure>
+        </div>
+      </section>
+
+      <section className="secao" id="reservar">
+        <p className="kicker escuro centro">Reserva direta</p>
+        <h2 className="centro">Monte sua consulta em segundos</h2>
+        <div className="reserva reveal">
+          <label>Seu nome<input value={form.nome} onChange={e => setForm({ ...form, nome: e.target.value })} placeholder="Como podemos te chamar?" /></label>
+          <label>Chegada<input type="date" value={form.chegada} onChange={e => setForm({ ...form, chegada: e.target.value })} /></label>
+          <label>Saída<input type="date" value={form.saida} onChange={e => setForm({ ...form, saida: e.target.value })} /></label>
+          <label>Hóspedes<select value={form.hospedes} onChange={e => setForm({ ...form, hospedes: e.target.value })}>{[1,2,3,4,5,6].map(n => <option key={n}>{n}</option>)}</select></label>
+          <label>Acomodação<select value={form.tipo} onChange={e => setForm({ ...form, tipo: e.target.value })}><option>Casal</option><option>Família</option><option>Grupo</option><option>Individual</option></select></label>
+          <button className="btn btn-grande" onClick={enviar}>Enviar consulta no WhatsApp</button>
+          <p className="nota">Ou ligue: <a href={pousada.telefone}>{pousada.telefoneDisplay}</a> · WhatsApp {pousada.whatsappDisplay}</p>
+        </div>
+      </section>
+
+      <footer>
+        <img src="/images/logo-pousada-lins.webp" alt="Pousada Lins" />
+        <p>{pousada.endereco}</p>
+        <p>WhatsApp <a href={pousada.whatsapp} target="_blank" rel="noreferrer">{pousada.whatsappDisplay}</a> · Telefone <a href={pousada.telefone}>{pousada.telefoneDisplay}</a> · <a href={pousada.instagram} target="_blank" rel="noreferrer">@pousadalins</a></p>
+        <p className="mini">Pousada Lins — há 32 anos recebendo você nos Lençóis Maranhenses.</p>
+      </footer>
+
+      <a className="whats-flutuante" href={pousada.whatsapp} target="_blank" rel="noreferrer" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L5 29l7.3-1.9c1.2.6 2.4.9 3.7.9 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.5-2.1 1.6-.5.1-1.2.2-3.8-.8-3.2-1.3-5.3-4.6-5.5-4.8-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.6c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.5z"/></svg>
+      </a>
+
+      {foto && (
+        <div className="lightbox" onClick={() => setFoto(null)}>
+          <img src={foto.src} alt={foto.alt} /><p>{foto.legenda}</p>
+          <button aria-label="Fechar">×</button>
+        </div>
+      )}
     </div>
   )
 }
