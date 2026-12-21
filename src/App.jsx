@@ -15,6 +15,13 @@ function useReveal() {
 export default function App() {
   const ref = useReveal()
   const [menu, setMenu] = useState(false)
+  const [rolou, setRolou] = useState(false)
+  useEffect(() => {
+    const aoRolar = () => setRolou(window.scrollY > 24)
+    aoRolar()
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    return () => window.removeEventListener('scroll', aoRolar)
+  }, [])
   const [foto, setFoto] = useState(null)
   const [form, setForm] = useState({ nome: '', chegada: '', saida: '', hospedes: '2', tipo: 'Casal' })
   const enviar = () => {
@@ -23,8 +30,8 @@ export default function App() {
   }
   return (
     <div ref={ref}>
-      <header className="topo">
-        <a className="marca" href="#inicio"><img src="/images/logo-pousada-lins.webp" alt="Logo Pousada Lins" /></a>
+      <header className={`topo${rolou || menu ? ' rolou' : ''}`}>
+        <a className="marca" href="#inicio"><img src="/images/logo-pousada-lins-hd.webp" alt="Logo Pousada Lins" /></a>
         <nav className={menu ? 'aberto' : ''}>
           <a href="#sobre" onClick={() => setMenu(false)}>A pousada</a>
           <a href="#acomodacoes" onClick={() => setMenu(false)}>Acomodações</a>
@@ -169,7 +176,7 @@ export default function App() {
       </section>
 
       <footer>
-        <img src="/images/logo-pousada-lins.webp" alt="Pousada Lins" />
+        <img src="/images/logo-pousada-lins-hd.webp" alt="Pousada Lins" />
         <p>{pousada.endereco}</p>
         <p>WhatsApp <a href={pousada.whatsapp} target="_blank" rel="noreferrer">{pousada.whatsappDisplay}</a> · Telefone <a href={pousada.telefone}>{pousada.telefoneDisplay}</a> · <a href={pousada.instagram} target="_blank" rel="noreferrer">@pousadalins</a></p>
         <p className="mini">Pousada Lins — há 32 anos recebendo você nos Lençóis Maranhenses.</p>
