@@ -145,7 +145,7 @@ export default function App() {
       </section>
 
       <section className="secao fundo-azul" id="localizacao">
-        <div className="grade-2">
+        <div className="grade-2 grade-localizacao">
           <div className="reveal">
             <p className="kicker">Localização</p>
             <h2>No coração de Barreirinhas</h2>
@@ -157,7 +157,7 @@ export default function App() {
             </ul>
             <a className="btn btn-claro" href="https://www.google.com/maps/search/?api=1&query=Pousada+Lins+Av.+Joaquim+Soeiro+de+Carvalho+550+Barreirinhas+MA" target="_blank" rel="noreferrer">Abrir no mapa</a>
           </div>
-          <figure className="foto reveal"><img src="/images/rio-preguicas.webp" alt="Rio Preguiças, Barreirinhas" /></figure>
+          <figure className="foto foto-panoramica reveal"><img src="/images/orla-barreirinhas-drone.webp" alt="Vista panorâmica de drone da orla de Barreirinhas e do Rio Preguiças" loading="lazy" /></figure>
         </div>
       </section>
 

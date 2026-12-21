@@ -49,6 +49,8 @@ img{max-width:100%;display:block}
 .grade-2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .foto{border-radius:22px;overflow:hidden;box-shadow:0 24px 48px rgba(0,128,159,.26)}
 .foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.grade-localizacao{grid-template-columns:.82fr 1.18fr}
+.foto-panoramica img{aspect-ratio:16/9;object-position:center}
 .link-seta{font-weight:700;color:var(--azul2);text-decoration:none}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
 .card{background:#fff;border-radius:18px;padding:1.6rem;border-top:4px solid var(--dourado);box-shadow:0 12px 28px rgba(23,50,63,.09);transition:.3s}
