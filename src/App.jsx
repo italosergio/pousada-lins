@@ -12,6 +12,172 @@ function useReveal() {
   return ref
 }
 
+function Lightbox({ index, setIndex, fechar }) {
+  const foto = galeria[index]
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [interagindo, setInteragindo] = useState(false)
+  const pointers = useRef(new Map())
+  const gesto = useRef(null)
+  const miniaturaAtiva = useRef(null)
+
+  const limitarPan = (novoPan, novoZoom) => {
+    if (novoZoom <= 1) return { x: 0, y: 0 }
+    const limiteX = 460 * (novoZoom - 1)
+    const limiteY = 320 * (novoZoom - 1)
+    return {
+      x: Math.max(-limiteX, Math.min(limiteX, novoPan.x)),
+      y: Math.max(-limiteY, Math.min(limiteY, novoPan.y)),
+    }
+  }
+  const aplicarZoom = novoZoom => {
+    const z = Math.max(1, Math.min(4, novoZoom))
+    setZoom(z)
+    setPan(p => limitarPan(p, z))
+  }
+  const navegar = delta => setIndex((index + delta + galeria.length) % galeria.length)
+
+  useEffect(() => {
+    setZoom(1)
+    setPan({ x: 0, y: 0 })
+    pointers.current.clear()
+    gesto.current = null
+    const miniatura = miniaturaAtiva.current
+    const barra = miniatura?.parentElement
+    if (miniatura && barra) {
+      requestAnimationFrame(() => {
+        const centroMiniatura = miniatura.getBoundingClientRect().left + barra.scrollLeft - barra.getBoundingClientRect().left + miniatura.clientWidth / 2
+        barra.scrollTo({ left: centroMiniatura - barra.clientWidth / 2, behavior: 'auto' })
+      })
+    }
+  }, [index])
+
+  useEffect(() => {
+    const overflowAnterior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const aoTeclar = e => {
+      if (e.key === 'Escape') fechar()
+      if (e.key === 'ArrowLeft') navegar(-1)
+      if (e.key === 'ArrowRight') navegar(1)
+      if (e.key === '+' || e.key === '=') aplicarZoom(zoom + .5)
+      if (e.key === '-') aplicarZoom(zoom - .5)
+    }
+    window.addEventListener('keydown', aoTeclar)
+    return () => {
+      document.body.style.overflow = overflowAnterior
+      window.removeEventListener('keydown', aoTeclar)
+    }
+  }, [index, zoom, fechar])
+
+  const distancia = () => {
+    const [a, b] = [...pointers.current.values()]
+    return Math.hypot(a.x - b.x, a.y - b.y)
+  }
+  const centro = () => {
+    const [a, b] = [...pointers.current.values()]
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+  }
+  const iniciarGesto = e => {
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    setInteragindo(true)
+    if (pointers.current.size === 2) {
+      gesto.current = { tipo: 'pinca', distancia: distancia(), centro: centro(), zoom, pan, moveu: true }
+    } else {
+      gesto.current = { tipo: 'arrastar', x: e.clientX, y: e.clientY, pan, moveu: false }
+    }
+  }
+  const moverGesto = e => {
+    if (!pointers.current.has(e.pointerId) || !gesto.current) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size === 2 && gesto.current.tipo === 'pinca') {
+      const novoZoom = Math.max(1, Math.min(4, gesto.current.zoom * (distancia() / gesto.current.distancia)))
+      const c = centro()
+      setZoom(novoZoom)
+      setPan(limitarPan({
+        x: gesto.current.pan.x + c.x - gesto.current.centro.x,
+        y: gesto.current.pan.y + c.y - gesto.current.centro.y,
+      }, novoZoom))
+      return
+    }
+    if (pointers.current.size === 1 && gesto.current.tipo === 'arrastar') {
+      const dx = e.clientX - gesto.current.x
+      const dy = e.clientY - gesto.current.y
+      if (Math.hypot(dx, dy) > 6) gesto.current.moveu = true
+      if (zoom > 1) setPan(limitarPan({ x: gesto.current.pan.x + dx, y: gesto.current.pan.y + dy }, zoom))
+    }
+  }
+  const terminarGesto = e => {
+    pointers.current.delete(e.pointerId)
+    if (pointers.current.size === 1) {
+      const [p] = [...pointers.current.values()]
+      gesto.current = { tipo: 'arrastar', x: p.x, y: p.y, pan, moveu: true }
+    }
+    if (pointers.current.size === 0) setInteragindo(false)
+  }
+  const clicarImagem = e => {
+    e.stopPropagation()
+    if (gesto.current?.moveu) return
+    aplicarZoom(zoom > 1 ? 1 : 2)
+  }
+
+  return (
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={`Galeria: ${foto.legenda}`} onClick={e => e.target === e.currentTarget && fechar()}>
+      <div className="lightbox-topo">
+        <div className="lightbox-zoom" aria-label="Controles de zoom">
+          <button type="button" onClick={() => aplicarZoom(zoom - .5)} disabled={zoom <= 1} aria-label="Diminuir zoom">−</button>
+          <span>{Math.round(zoom * 100)}%</span>
+          <button type="button" onClick={() => aplicarZoom(zoom + .5)} disabled={zoom >= 4} aria-label="Aumentar zoom">+</button>
+          <button type="button" className="lightbox-reset" onClick={() => aplicarZoom(1)} disabled={zoom === 1}>Resetar</button>
+        </div>
+        <button type="button" className="lightbox-fechar" onClick={fechar} aria-label="Fechar galeria">×</button>
+      </div>
+
+      <div className="lightbox-palco" onClick={e => e.target === e.currentTarget && fechar()}>
+        <button type="button" className="lightbox-seta anterior" onClick={() => navegar(-1)} aria-label="Imagem anterior">‹</button>
+        <div
+          className={`lightbox-imagem${zoom > 1 ? ' ampliada' : ''}${interagindo ? ' interagindo' : ''}`}
+          onPointerDown={iniciarGesto}
+          onPointerMove={moverGesto}
+          onPointerUp={terminarGesto}
+          onPointerCancel={terminarGesto}
+          onClick={clicarImagem}
+          onWheel={e => aplicarZoom(zoom + (e.deltaY < 0 ? .25 : -.25))}
+        >
+          <img
+            src={foto.src}
+            alt={foto.alt}
+            draggable="false"
+            style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
+          />
+        </div>
+        <button type="button" className="lightbox-seta proxima" onClick={() => navegar(1)} aria-label="Próxima imagem">›</button>
+      </div>
+
+      <div className="lightbox-legenda">
+        <strong>{foto.legenda}</strong>
+        <span>{index + 1} de {galeria.length} · toque na imagem ou use +/− para zoom</span>
+      </div>
+
+      <nav className="lightbox-miniaturas" aria-label="Todas as imagens da galeria">
+        {galeria.map((g, i) => (
+          <button
+            type="button"
+            key={g.src}
+            ref={i === index ? miniaturaAtiva : null}
+            className={i === index ? 'ativa' : ''}
+            onClick={() => setIndex(i)}
+            aria-label={`Ver ${g.legenda}`}
+            aria-current={i === index ? 'true' : undefined}
+          >
+            <img src={g.src} alt="" loading="lazy" draggable="false" />
+          </button>
+        ))}
+      </nav>
+    </div>
+  )
+}
+
 export default function App() {
   const ref = useReveal()
   const [menu, setMenu] = useState(false)
@@ -22,7 +188,7 @@ export default function App() {
     window.addEventListener('scroll', aoRolar, { passive: true })
     return () => window.removeEventListener('scroll', aoRolar)
   }, [])
-  const [foto, setFoto] = useState(null)
+  const [fotoIndex, setFotoIndex] = useState(null)
   const [form, setForm] = useState({ nome: '', chegada: '', saida: '', hospedes: '2', tipo: 'Casal' })
   const enviar = () => {
     const msg = `Olá, Pousada Lins! Sou ${form.nome || '—'}. Quero consultar disponibilidade: chegada ${form.chegada || 'a definir'}, saída ${form.saida || 'a definir'}, ${form.hospedes} hóspede(s), acomodação ${form.tipo}.`
@@ -136,8 +302,8 @@ export default function App() {
         <p className="kicker escuro centro">Galeria</p>
         <h2 className="centro">A pousada e o paraíso ao redor</h2>
         <div className="galeria">
-          {galeria.map(g => (
-            <button key={g.src} className="gal-item reveal" onClick={() => setFoto(g)}>
+          {galeria.map((g, i) => (
+            <button key={g.src} className="gal-item reveal" onClick={() => setFotoIndex(i)} aria-label={`Ampliar imagem: ${g.legenda}`}>
               <img src={g.src} alt={g.alt} loading="lazy" /><span>{g.legenda}</span>
             </button>
           ))}
@@ -186,11 +352,8 @@ export default function App() {
         <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7L5 29l7.3-1.9c1.2.6 2.4.9 3.7.9 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.5 1.5-2.1 1.6-.5.1-1.2.2-3.8-.8-3.2-1.3-5.3-4.6-5.5-4.8-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.6l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.6c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.5z"/></svg>
       </a>
 
-      {foto && (
-        <div className="lightbox" onClick={() => setFoto(null)}>
-          <img src={foto.src} alt={foto.alt} /><p>{foto.legenda}</p>
-          <button aria-label="Fechar">×</button>
-        </div>
+      {fotoIndex !== null && (
+        <Lightbox index={fotoIndex} setIndex={setFotoIndex} fechar={() => setFotoIndex(null)} />
       )}
     </div>
   )

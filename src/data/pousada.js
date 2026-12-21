@@ -23,6 +23,7 @@ export const galeria = [
   { src: '/images/area-comum.webp', alt: 'Área de convivência da Pousada Lins', legenda: 'Área de convivência' },
   { src: '/images/lencois.webp', alt: 'Dunas e lagoas dos Lençóis Maranhenses', legenda: 'Lençóis Maranhenses' },
   { src: '/images/rio-preguicas.webp', alt: 'Rio Preguiças em Barreirinhas', legenda: 'Rio Preguiças' },
+  { src: '/images/orla-barreirinhas-drone.webp', alt: 'Vista panorâmica de drone da orla de Barreirinhas e do Rio Preguiças', legenda: 'Orla de Barreirinhas' },
 ]
 
 export const agencia = {
