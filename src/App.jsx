@@ -126,9 +126,7 @@ function Lightbox({ index, setIndex, fechar }) {
       <div className="lightbox-topo">
         <div className="lightbox-zoom" aria-label="Controles de zoom">
           <button type="button" onClick={() => aplicarZoom(zoom - .5)} disabled={zoom <= 1} aria-label="Diminuir zoom">−</button>
-          <span>{Math.round(zoom * 100)}%</span>
           <button type="button" onClick={() => aplicarZoom(zoom + .5)} disabled={zoom >= 4} aria-label="Aumentar zoom">+</button>
-          <button type="button" className="lightbox-reset" onClick={() => aplicarZoom(1)} disabled={zoom === 1}>Resetar</button>
         </div>
         <button type="button" className="lightbox-fechar" onClick={fechar} aria-label="Fechar galeria">×</button>
       </div>
@@ -145,6 +143,7 @@ function Lightbox({ index, setIndex, fechar }) {
           onWheel={e => aplicarZoom(zoom + (e.deltaY < 0 ? .25 : -.25))}
         >
           <img
+            key={foto.src}
             src={foto.src}
             alt={foto.alt}
             draggable="false"
@@ -154,10 +153,7 @@ function Lightbox({ index, setIndex, fechar }) {
         <button type="button" className="lightbox-seta proxima" onClick={() => navegar(1)} aria-label="Próxima imagem">›</button>
       </div>
 
-      <div className="lightbox-legenda">
-        <strong>{foto.legenda}</strong>
-        <span>{index + 1} de {galeria.length} · toque na imagem ou use +/− para zoom</span>
-      </div>
+      <p className="lightbox-legenda">{foto.legenda}</p>
 
       <nav className="lightbox-miniaturas" aria-label="Todas as imagens da galeria">
         {galeria.map((g, i) => (
