@@ -55,6 +55,48 @@ export default function App() {
         <div><strong>Piscina</strong><span>para relaxar pós-dunas</span></div>
         <div><strong>Café regional</strong><span>mesa farta toda manhã</span></div>
       </section>
+
+      <section className="secao" id="sobre">
+        <div className="grade-2">
+          <div className="reveal">
+            <p className="kicker escuro">A pousada</p>
+            <h2>Tradição de família na porta dos Lençóis</h2>
+            <p>Há 32 anos a Pousada Lins recebe viajantes em Barreirinhas, a cidade-base para explorar o Parque Nacional dos Lençóis Maranhenses. Aqui o tempo desacelera: brisa nas cortinas, café sem pressa e o descanso que o dia de dunas e lagoas pede.</p>
+            <p>Estamos na Av. Joaquim Soeiro de Carvalho, no centro — perto da orla do Rio Preguiças, do cais e de tudo que você precisa, sem abrir mão da tranquilidade.</p>
+            <a className="link-seta" href={pousada.instagram} target="_blank" rel="noreferrer">Ver no Instagram @pousadalins →</a>
+          </div>
+          <figure className="foto reveal"><img src="/images/area-comum.webp" alt="Área de convivência da Pousada Lins" /></figure>
+        </div>
+      </section>
+
+      <section className="secao fundo-areia" id="acomodacoes">
+        <p className="kicker escuro centro">Acomodações &amp; comodidades</p>
+        <h2 className="centro">Conforto simples, do jeito que a viagem pede</h2>
+        <div className="grade-2">
+          <figure className="foto reveal"><img src="/images/quarto.webp" alt="Quarto da Pousada Lins" /></figure>
+          <div className="reveal">
+            <p>Quartos aconchegantes para casais, famílias e grupos que vêm viver os Lençóis — com o descanso garantido depois de um dia de lagoas, barco e pôr do sol.</p>
+            <p>Consulte disponibilidade, configurações de quarto e valores direto no nosso WhatsApp: atendimento da própria pousada, sem intermediários.</p>
+            <a className="btn" href={pousada.whatsapp} target="_blank" rel="noreferrer">Consultar disponibilidade</a>
+          </div>
+        </div>
+        <div className="cards">
+          {comodidades.map(c => (
+            <article className="card reveal" key={c.titulo}><h3>{c.titulo}</h3><p>{c.texto}</p></article>
+          ))}
+        </div>
+      </section>
+
+      <section className="secao cafe">
+        <div className="grade-2 invertida">
+          <div className="reveal">
+            <p className="kicker">Café da manhã</p>
+            <h2>Bom dia começa com mesa farta</h2>
+            <p>Pão quentinho, bolo caseiro, frutas fresquinhas, sucos naturais, ovos mexidos e aquele cafezinho que abraça — energia renovada antes de mais um dia de aventuras nos Lençóis.</p>
+          </div>
+          <figure className="foto reveal"><img src="/images/cafe-da-manha.webp" alt="Salão de café da manhã da Pousada Lins" /></figure>
+        </div>
+      </section>
     </div>
   )
 }

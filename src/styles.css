@@ -38,3 +38,22 @@ img{max-width:100%;display:block}
 .fundo-areia{background:var(--areia);max-width:none}
 .fundo-areia>*{max-width:1240px;margin-left:auto;margin-right:auto}
 .fundo-azul{background:linear-gradient(150deg,#083a52,var(--azul));color:#fff;max-width:none}
+.fundo-azul>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.cafe{background:#fff8ec;max-width:none}
+.cafe>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.grade-2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.foto{border-radius:22px;overflow:hidden;box-shadow:0 24px 48px rgba(11,79,108,.22)}
+.foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.link-seta{font-weight:700;color:var(--azul2);text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem}
+.card{background:#fff;border-radius:18px;padding:1.6rem;border-top:4px solid var(--dourado);box-shadow:0 12px 28px rgba(23,50,63,.09);transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card h3{font-family:'Fraunces',serif;margin-bottom:.5rem;color:var(--azul)}
+.card p{margin:0;font-size:.98rem}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.gal-item{position:relative;border:0;border-radius:18px;overflow:hidden;cursor:pointer;padding:0;background:none}
+.gal-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:.5s}
+.gal-item:hover img{transform:scale(1.06)}
+.gal-item span{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1rem .8rem;color:#fff;font-weight:700;text-align:left;background:linear-gradient(transparent,rgba(6,42,60,.85))}
+.lista{margin:0 0 1.4rem 1.1rem}
+.lista li{margin-bottom:.45rem}
